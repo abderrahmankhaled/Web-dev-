@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: gray; font-family: Arial; }
+  .box { background: white; width: 500px; margin: 50px auto; padding: 20px; border: 2px solid black; }
+  .todo-row { margin: 10px 0; padding: 5px; background: #eee; }
+  button { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Todo App</h2>
+  
+  <input type="text" id="taskInput" placeholder="What needs doing?">
+  <button onclick="addTask()" style="background: blue; color: white;">Add</button>
+
+  <br><br>
+  <span style="font-size: 10px; color: red;">Tip: double-click a todo to edit. Press Enter to save.</span>
+  <div style="float: right;">
+    <span style="background: lightblue;">All</span> 
+    <span>Active</span> 
+    <span>Completed</span>
+  </div>
+
+  <br><hr>
+
+  <div id="listContainer">
+    <div class="todo-row">
+      <input type="checkbox"> <span>See Lecture</span> <button onclick="this.parentElement.remove()" style="float:right;">Del</button>
+    </div>
+    <div class="todo-row">
+      <input type="checkbox"> <span>Solve assignment</span> <button onclick="this.parentElement.remove()" style="float:right;">Del</button>
+    </div>
+  </div>
+
+  <br><hr>
+  <span id="counter">2 items left</span>
+  <div style="float: right;">
+    <button onclick="alert('Not working yet')">Clear completed</button>
+    <button onclick="document.getElementById('listContainer').innerHTML=''; document.getElementById('counter').innerText='0 items left';">Clear all</button>
+  </div>
+  <div style="clear: both;"></div>
+</div>
+
+<script>
+  function addTask() {
+    var txt = document.getElementById('taskInput').value;
+    if(txt == "") { alert("Type something!"); return; }
+    var div = document.createElement('div');
+    div.className = 'todo-row';
+    div.innerHTML = '<input type="checkbox"> <span>' + txt + '</span> <button onclick="this.parentElement.remove()" style="float:right;">Del</button>';
+    document.getElementById('listContainer').appendChild(div);
+    document.getElementById('taskInput').value = "";
+    
+    // Just a rough amateur counter update hack
+    var count = document.getElementById('listContainer').children.length;
+    document.getElementById('counter').innerText = count + " items left";
+  }
+</script>
+
+</body>
+</html>
