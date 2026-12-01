@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Movies fr fr</title>
+  </head>
+  <body style="background: lightcyan; font-family: 'Comic Sans MS'; text-align: center; padding: 20px;">
+    <h1>🎬 Movies fr fr 🎬</h1>
+
+    <div style="background: yellow; border: 5px solid black; width: 350px; margin: auto; padding: 20px;">
+      Name: <input id="name" />
+      <br />
+      <br />
+      Review: <input id="review" />
+      <br />
+      <br />
+      Stars: <input id="stars" type="number" min="1" max="5" value="5" />
+      <br />
+      <br />
+      <button onclick="add()" style="background: blue; color: white;">
+        ADD MOVIE
+      </button>
+    </div>
+
+    <div id="movies"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
