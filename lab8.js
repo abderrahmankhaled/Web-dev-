@@ -1,7 +1,6 @@
 const express = require('express');
 const app = express();
 app.use(express.json());
-const port = 6767;
 
 const posts = [];
 let nextPostId = 1;
@@ -111,6 +110,8 @@ app.post("/posts/:id/comments", (req, res) => {
     res.status(201).json(newComment);
 });
 
-app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
 });
+
+module.exports = app;
